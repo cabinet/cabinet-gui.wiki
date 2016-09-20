@@ -2,6 +2,8 @@ This article describes the components layout implemented in the Cabinet UI and h
 
 The main structure of the app is:
 
+![layout-documentation](https://github.com/leanbalma/cabinet-ui/blob/master/docs/component-layout.png)
+
     App
      |- Sidebar
      |     |- TagList
@@ -28,10 +30,15 @@ Props:
 * {array} tagList \[required] (from state)
 
 ### Content
+The main content of the application is displayed in this container.
 
 ## Components
 
 ### TagList
+This component will receive the list of tag from the `Sidebar` container and displays one `Tag` component for each tag.
+
+Props:
+* {array} tagList \[required]
 
 ### Tag
 This component shows the name of a tag. It has two purposes:
@@ -47,6 +54,11 @@ Props:
 ### Search
 
 ### SearchInput
+This component consists in an input element that the user will use to perform a search action. Every time the user types a key, the component should call the `inputChanged` function, which will be used in the `Search` component as a filter along with the `Tag` elements.
+In a future release, this input will also let the user to find and set a specific tag.
+
+Props:
+* {function} inputChanged \[required]
 
 ### EntryList
 
